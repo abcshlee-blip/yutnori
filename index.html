@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#14100d">
+  <meta name="description" content="전통 윷놀이 - 윷가락을 던지고 말을 옮기며 즐기는 2~4인 보드게임">
+  <link rel="manifest" href="./manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="전통 윷놀이">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <title>전통 윷놀이 by 이성현</title>
+  <style>
+    :root {
+      --bg-deep: #14100d;
+      --bg-surface: #1f1915;
+      --bg-card: #28201b;
+      --bg-elevated: #332922;
+      --border-subtle: rgba(232, 185, 84, 0.16);
+      --border-gold: rgba(232, 185, 84, 0.45);
+      --text-main: #f7f1e5;
+      --text-muted: #b5a898;
+      --gold: #eab308;
+      --gold-soft: #f5d061;
+      --accent-orange: #e06d2b;
+      --accent-green: #2d9d68;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 20% 10%, #261d17 0%, #14100d 65%);
+      color: var(--text-main);
+      margin: 0;
+      padding: 16px;
+      padding-top: calc(16px + env(safe-area-inset-top));
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1040px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* 상단 헤더 */
+    .app-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 18px;
+      background: rgba(40, 32, 27, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #d97706, #92400e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.25), 0 4px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0;
+      letter-spacing: -0.02em;
+      color: var(--gold-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .by-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-soft);
+      background: rgba(234, 179, 8, 0.14);
+      border: 1px solid var(--border-gold);
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .setup-area {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    select, button {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    select {
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      padding: 9px 14px;
+      border: 1px solid var(--border-subtle);
+      font-weight: 600;
+    }
+
+    .btn-icon {
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      padding: 9px 12px;
+      border: 1px solid var(--border-subtle);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+
+    .btn-icon:hover {
+      background-color: #3f332b;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2d9d68, #1f7a4f);
+      color: #fff;
+      font-weight: 700;
+      padding: 9px 16px;
+      box-shadow: 0 4px 12px rgba(45, 157, 104, 0.3);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-primary:active, .btn-icon:active {
+      transform: scale(0.96);
+    }
+
+    /* 메인 레이아웃 */
+    .main-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* 윷놀이판 컨테이너 */
+    .board-container {
+      background: linear-gradient(145deg, #3a2416, #24150c);
+      padding: 14px;
+      border-radius: 24px;
+      border: 1px solid rgba(232, 185, 84, 0.28);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6), inset 0 1px 2px rgba(255, 235, 195, 0.15);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      max-width: 540px;
+      height: auto;
+      aspect-ratio: 540 / 610;
+      border-radius: 14px;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    /* 우측 컨트롤 패널 */
+    .control-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card {
+      background: rgba(40, 32, 27, 0.92);
+      padding: 16px 18px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    .turn-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .turn-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .turn-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      box-shadow: 0 0 12px currentColor;
+    }
+
+    .btn-throw {
+      background: linear-gradient(135deg, #f59e0b, #d95d16);
+      color: #fff;
+      font-weight: 800;
+      font-size: 17px;
+      padding: 12px 24px;
+      border-radius: 14px;
+      box-shadow: 0 6px 18px rgba(217, 93, 22, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+      letter-spacing: -0.01em;
+    }
+
+    .btn-throw:hover:not(:disabled) {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    .btn-throw:active:not(:disabled) {
+      transform: scale(0.96);
+    }
+
+    .btn-throw:disabled {
+      background: #423932;
+      color: #8a7e72;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    /* 윷 가락 영역 */
+    .yut-tray {
+      margin: 14px 0 10px;
+      padding: 16px 12px 12px;
+      background: rgba(20, 16, 13, 0.55);
+      border-radius: var(--radius-md);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      overflow: visible;
+      position: relative;
+    }
+
+    .yut-sticks {
+      display: flex;
+      justify-content: space-evenly;
+      align-items: center;
+      gap: 10px;
+      min-height: 110px;
+      perspective: 750px;
+      overflow: visible;
+    }
+
+    .yut-slot {
+      position: relative;
+      width: 44px;
+      height: 104px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+    }
+
+    .yut-shadow {
+      position: absolute;
+      bottom: 2px;
+      width: 34px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0) 75%);
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .yut-slot.throwing .yut-shadow {
+      animation: yutShadowAir var(--dur, 0.82s) cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--delay, 0s) forwards;
+    }
+
+    @keyframes yutShadowAir {
+      0%   { transform: scale(1); opacity: 0.85; }
+      38%  { transform: scale(0.35); opacity: 0.2; }
+      68%  { transform: scale(1.08); opacity: 0.9; }
+      82%  { transform: scale(0.8); opacity: 0.6; }
+      100% { transform: scale(1); opacity: 0.85; }
+    }
+
+    .yut-stick {
+      width: 34px;
+      height: 94px;
+      border-radius: 17px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px 0;
+      font-weight: 800;
+      font-size: 13px;
+      position: relative;
+      z-index: 2;
+      will-change: transform;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .yut-slot.throwing .yut-stick {
+      animation: yutAirThrow var(--dur, 0.82s) cubic-bezier(0.22, 0.61, 0.36, 1) var(--delay, 0s) forwards;
+    }
+
+    @keyframes yutAirThrow {
+      0% {
+        transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1);
+      }
+      18% {
+        transform: translate3d(calc(var(--tx, 0px) * 0.6), calc(var(--peak, -125px) * 0.72), 40px)
+                   rotateX(190deg) rotateY(140deg) rotateZ(calc(var(--rot, 14deg) * 0.6)) scale(1.16);
+      }
+      38% {
+        transform: translate3d(var(--tx, 0px), var(--peak, -125px), 70px)
+                   rotateX(380deg) rotateY(320deg) rotateZ(var(--rot, 14deg)) scale(1.24);
+      }
+      66% {
+        transform: translate3d(calc(var(--tx, 0px) * 0.25), 6px, 0)
+                   rotateX(690deg) rotateY(540deg) rotateZ(calc(var(--rot, 14deg) * -0.35)) scale(0.95);
+      }
+      79% {
+        transform: translate3d(calc(var(--tx, 0px) * 0.1), -15px, 12px)
+                   rotateX(720deg) rotateY(720deg) rotateZ(calc(var(--rot, 14deg) * 0.22)) scale(1.04);
+      }
+      90% {
+        transform: translate3d(0, 2px, 0)
+                   rotateX(720deg) rotateY(720deg) rotateZ(calc(var(--landRot, 0deg) * 0.8)) scale(0.98);
+      }
+      100% {
+        transform: translate3d(0, 0, 0)
+                   rotateX(720deg) rotateY(720deg) rotateZ(var(--landRot, 0deg)) scale(1);
+      }
+    }
+
+    .yut-flat {
+      background: linear-gradient(160deg, #fdf3d7 0%, #ecc97b 65%, #d6a449 100%);
+      color: #6b3e14;
+      border: 2px solid #8c5a2b;
+      box-shadow: inset 0 2px 3px rgba(255, 255, 255, 0.7), 0 6px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .yut-flat.back-mark {
+      color: #b91c1c;
+    }
+
+    .yut-round {
+      background: linear-gradient(90deg, #5a351d 0%, #8c552f 45%, #4a2a15 100%);
+      color: rgba(255, 235, 205, 0.55);
+      border: 2px solid #3a2010;
+      box-shadow: inset 2px 0 4px rgba(255, 220, 180, 0.15), 0 6px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    .yut-mark {
+      font-size: 14px;
+      line-height: 1;
+      opacity: 0.85;
+    }
+
+    .result-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .toast-result {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--gold-soft);
+      letter-spacing: -0.02em;
+    }
+
+    .status-msg {
+      font-size: 13.5px;
+      color: #93c5fd;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* 남은 이동 기회 */
+    .moves-section {
+      margin-top: 12px;
+    }
+
+    .section-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .moves-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 36px;
+      align-items: center;
+    }
+
+    .moves-empty {
+      font-size: 13px;
+      color: #786c60;
+    }
+
+    .move-chip {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .move-chip:hover {
+      border-color: rgba(245, 208, 97, 0.5);
+    }
+
+    .move-chip.selected {
+      border-color: var(--gold-soft);
+      background: linear-gradient(135deg, #b45309, #d97706);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .move-chip.is-back {
+      color: #fca5a5;
+    }
+
+    .move-chip.is-back.selected {
+      background: linear-gradient(135deg, #991b1b, #dc2626);
+      color: #fff;
+    }
+
+    /* 참가자 현황 */
+    .player-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .player-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background-color: rgba(20, 16, 13, 0.5);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .player-item.active {
+      border-color: var(--border-gold);
+      background: linear-gradient(90deg, rgba(234, 179, 8, 0.12), rgba(40, 32, 27, 0.8));
+    }
+
+    .player-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14.5px;
+    }
+
+    .player-color {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.75);
+    }
+
+    .player-pips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pip {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #3d332a;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .pip.done {
+      background: var(--gold-soft);
+      box-shadow: 0 0 8px rgba(245, 208, 97, 0.6);
+      border-color: #fff;
+    }
+
+    .pip-label {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-left: 6px;
+      font-weight: 600;
+    }
+
+    /* 인페이지 토스트 알림 */
+    .floating-toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: rgba(24, 19, 16, 0.95);
+      color: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14.5px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100;
+      white-space: nowrap;
+    }
+
+    .floating-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* 승리 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 8, 6, 0.75);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 200;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: linear-gradient(160deg, #2e241d, #1c1612);
+      border: 1px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 28px 26px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.7);
+      animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-trophy {
+      font-size: 48px;
+      margin-bottom: 8px;
+    }
+
+    .modal-title {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--gold-soft);
+      margin: 0 0 8px;
+    }
+
+    .modal-desc {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin: 0 0 22px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-badge">🪵</div>
+      <div>
+        <h1>전통 윷놀이 <span class="by-tag">by 이성현</span></h1>
+        <div class="brand-sub">실제 윷 확률(60%) · 도 출발은 다음 칸부터</div>
+      </div>
+    </div>
+    <div class="setup-area">
+      <select id="playerCount" aria-label="플레이어 수">
+        <option value="2">2명 대전</option>
+        <option value="3">3명 대전</option>
+        <option value="4">4명 대전</option>
+      </select>
+      <button class="btn-icon" id="btnSound" type="button">🔊 소리 켜짐</button>
+      <button class="btn-primary" id="btnReset" type="button">새 게임</button>
+    </div>
+  </header>
+
+  <main class="main-layout">
+    <div class="board-container">
+      <canvas id="yutBoard"></canvas>
+    </div>
+
+    <div class="control-panel">
+      <section class="card">
+        <div class="turn-row">
+          <div class="turn-badge" id="turnIndicator">
+            <span class="turn-dot" id="turnDot"></span>
+            <span id="turnName">1번 (빨강) 차례</span>
+          </div>
+          <button class="btn-throw" id="btnThrow" type="button">윷 던지기</button>
+        </div>
+
+        <div class="yut-tray">
+          <div class="yut-sticks" id="yutSticks">
+            <div class="yut-slot"><div class="yut-shadow"></div><div class="yut-stick yut-round"><span class="yut-mark">•</span><span class="yut-mark">•</span></div></div>
+            <div class="yut-slot"><div class="yut-shadow"></div><div class="yut-stick yut-round"><span class="yut-mark">•</span><span class="yut-mark">•</span></div></div>
+            <div class="yut-slot"><div class="yut-shadow"></div><div class="yut-stick yut-round"><span class="yut-mark">•</span><span class="yut-mark">•</span></div></div>
+            <div class="yut-slot"><div class="yut-shadow"></div><div class="yut-stick yut-round"><span class="yut-mark">•</span><span class="yut-mark">•</span></div></div>
+          </div>
+          <div class="result-banner">
+            <div class="toast-result" id="resultToast">준비</div>
+            <div class="status-msg" id="statusMsg">윷을 던져주세요.</div>
+          </div>
+        </div>
+
+        <div class="moves-section">
+          <div class="section-label">
+            <span>남은 이동 기회</span>
+            <span id="moveHint" style="color: #eab308; font-weight: 600;"></span>
+          </div>
+          <div class="moves-list" id="movesList">
+            <span class="moves-empty">던진 윷 결과가 여기에 표시됩니다.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="section-label" style="margin-bottom: 10px;">
+          <span>참가자 말 현황 (각 4개)</span>
+          <span>노란 점 = 완주</span>
+        </div>
+        <div class="player-list" id="playerList"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="floating-toast" id="floatingToast"></div>
+
+<div class="modal-backdrop" id="winModal">
+  <div class="modal-card">
+    <div class="modal-trophy">🏆</div>
+    <h2 class="modal-title" id="winTitle">승리!</h2>
+    <p class="modal-desc" id="winDesc">모든 말이 윷판을 완주했습니다.</p>
+    <button class="btn-primary" id="btnPlayAgain" type="button" style="width: 100%; padding: 12px;">다시 하기</button>
+  </div>
+</div>
+
+<script>
+  const LOGICAL_W = 540;
+  const LOGICAL_H = 610;
+
+  const PLAYER_CONFIGS = [
+    { name: "1번 (빨강)", short: "빨강", color: "#e11d48", light: "#fda4af", dark: "#9f1239" },
+    { name: "2번 (파랑)", short: "파랑", color: "#2563eb", light: "#93c5fd", dark: "#1e40af" },
+    { name: "3번 (초록)", short: "초록", color: "#16a34a", light: "#86efac", dark: "#166534" },
+    { name: "4번 (노랑)", short: "노랑", color: "#eab308", light: "#fde047", dark: "#a16207" }
+  ];
+
+  const NODE_POSITIONS = {};
+
+  function setupNodePositions() {
+    const margin = 56;
+    const size = 428;
+    const step = size / 5;
+
+    const p15 = [margin, margin];
+    const p10 = [margin + size, margin];
+    const p5  = [margin + size, margin + size];
+    const p0  = [margin, margin + size];
+
+    for (let i = 0; i < 5; i++) NODE_POSITIONS[0 + i] = [p0[0] + i * step, p0[1]];
+    for (let i = 0; i < 5; i++) NODE_POSITIONS[5 + i] = [p5[0], p5[1] - i * step];
+    for (let i = 0; i < 5; i++) NODE_POSITIONS[10 + i] = [p10[0] - i * step, p10[1]];
+    for (let i = 0; i < 5; i++) NODE_POSITIONS[15 + i] = [p15[0], p15[1] + i * step];
+
+    const p22 = [margin + size / 2, margin + size / 2];
+    NODE_POSITIONS[20] = [p5[0] - step * 0.85, p5[1] - step * 0.85];
+    NODE_POSITIONS[21] = [p5[0] - step * 1.68, p5[1] - step * 1.68];
+    NODE_POSITIONS[22] = p22;
+    NODE_POSITIONS[23] = [p15[0] + step * 1.68, p15[1] + step * 1.68];
+    NODE_POSITIONS[24] = [p15[0] + step * 0.85, p15[1] + step * 0.85];
+
+    NODE_POSITIONS[25] = [p10[0] - step * 0.85, p10[1] + step * 0.85];
+    NODE_POSITIONS[26] = [p10[0] - step * 1.68, p10[1] + step * 1.68];
+    NODE_POSITIONS[27] = [p0[0] + step * 1.68, p0[1] - step * 1.68];
+    NODE_POSITIONS[28] = [p0[0] + step * 0.85, p0[1] - step * 0.85];
+  }
+
+  // 대기(-1)에서 출발할 때 시작칸(0)이 아닌 다음칸(1)으로 진입
+  function getNextNode(current, isCornerBranch = false) {
+    if (current === -1) return 1;
+
+    if (isCornerBranch) {
+      if (current === 5) return 20;
+      if (current === 10) return 25;
+      if (current === 22) return 27;
+    }
+
+    if (current === 20) return 21;
+    if (current === 21) return 22;
+    if (current === 22) return 23;
+    if (current === 23) return 24;
+    if (current === 24) return 15;
+
+    if (current === 25) return 26;
+    if (current === 26) return 22;
+    if (current === 27) return 28;
+    if (current === 28) return 0;
+
+    if (current === 19) return 0;
+
+    return current + 1;
+  }
+
+  function getBackNode(node) {
+    if (node === 0) return 19;
+    if (node === 20) return 5;
+    if (node === 25) return 10;
+    if (node === 27) return 22;
+    if (node === 22) return 21;
+    return node - 1;
+  }
+
+  // Web Audio 효과음
+  let audioCtx = null;
+  let soundEnabled = true;
+
+  function ensureAudio() {
+    if (!soundEnabled) return null;
+    if (!audioCtx) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (Ctx) audioCtx = new Ctx();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function playSound(type) {
+    const ctxAudio = ensureAudio();
+    if (!ctxAudio) return;
+    const now = ctxAudio.currentTime;
+
+    if (type === 'throw') {
+      [0, 0.05, 0.11, 0.16].forEach((delay, idx) => {
+        const osc = ctxAudio.createOscillator();
+        const gain = ctxAudio.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(320 + idx * 55, now + delay);
+        osc.frequency.exponentialRampToValueAtTime(140, now + delay + 0.06);
+        gain.gain.setValueAtTime(0.16, now + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + delay + 0.065);
+        osc.connect(gain);
+        gain.connect(ctxAudio.destination);
+        osc.start(now + delay);
+        osc.stop(now + delay + 0.07);
+      });
+    } else if (type === 'move') {
+      const osc = ctxAudio.createOscillator();
+      const gain = ctxAudio.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(440, now);
+      osc.frequency.exponentialRampToValueAtTime(220, now + 0.09);
+      gain.gain.setValueAtTime(0.18, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+      osc.connect(gain);
+      gain.connect(ctxAudio.destination);
+      osc.start(now);
+      osc.stop(now + 0.11);
+    } else if (type === 'catch') {
+      [523.25, 659.25, 783.99].forEach((freq, i) => {
+        const osc = ctxAudio.createOscillator();
+        const gain = ctxAudio.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.07);
+        gain.gain.setValueAtTime(0.18, now + i * 0.07);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.2);
+        osc.connect(gain);
+        gain.connect(ctxAudio.destination);
+        osc.start(now + i * 0.07);
+        osc.stop(now + i * 0.07 + 0.22);
+      });
+    } else if (type === 'win') {
+      [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+        const osc = ctxAudio.createOscillator();
+        const gain = ctxAudio.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now + i * 0.1);
+        gain.gain.setValueAtTime(0.2, now + i * 0.1);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.1 + 0.38);
+        osc.connect(gain);
+        gain.connect(ctxAudio.destination);
+        osc.start(now + i * 0.1);
+        osc.stop(now + i * 0.1 + 0.4);
+      });
+    }
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('floatingToast');
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.classList.remove('show');
+    }, 2400);
+  }
+
+  // 게임 상태
+  let numPlayers = 2;
+  let currentPlayer = 0;
+  let pieces = [];
+  let availableMoves = [];
+  let selectedMoveIndex = null;
+  let canThrow = true;
+  let isThrowing = false;
+  let isGameOver = false;
+  let animFrameId = null;
+
+  const canvas = document.getElementById('yutBoard');
+  const ctx = canvas.getContext('2d');
+
+  function resizeCanvas() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    canvas.width = LOGICAL_W * dpr;
+    canvas.height = LOGICAL_H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    drawBoard();
+  }
+
+  function initGame() {
+    numPlayers = parseInt(document.getElementById('playerCount').value, 10);
+    currentPlayer = 0;
+    availableMoves = [];
+    selectedMoveIndex = null;
+    canThrow = true;
+    isThrowing = false;
+    isGameOver = false;
+
+    document.getElementById('winModal').classList.remove('open');
+
+    pieces = [];
+    for (let p = 0; p < numPlayers; p++) {
+      for (let i = 0; i < 4; i++) {
+        pieces.push({
+          id: p * 4 + i,
+          player: p,
+          node: -1,
+          isFinished: false
+        });
+      }
+    }
+
+    resetYutSticksUI();
+    document.getElementById('resultToast').textContent = "준비";
+    document.getElementById('statusMsg').textContent = "윷을 던져주세요.";
+    setupNodePositions();
+    updateUI();
+    drawBoard();
+  }
+
+  function resetYutSticksUI() {
+    const container = document.getElementById('yutSticks');
+    container.innerHTML = "";
+    for (let i = 0; i < 4; i++) {
+      const slot = document.createElement('div');
+      slot.className = 'yut-slot';
+      slot.innerHTML = '<div class="yut-shadow"></div><div class="yut-stick yut-round"><span class="yut-mark">•</span><span class="yut-mark">•</span></div>';
+      container.appendChild(slot);
+    }
+  }
+
+  function throwYut() {
+    if (!canThrow || isThrowing || isGameOver) return;
+    isThrowing = true;
+    document.getElementById('btnThrow').disabled = true;
+    document.getElementById('resultToast').textContent = "던지는 중...";
+    document.getElementById('statusMsg').textContent = "윷이 공중으로 날아오릅니다!";
+
+    const FLAT_PROBABILITY = 0.6;
+    let flatCount = 0;
+    let sticks = [];
+
+    for (let i = 0; i < 4; i++) {
+      const isFlat = Math.random() < FLAT_PROBABILITY;
+      if (isFlat) flatCount++;
+      sticks.push(isFlat);
+    }
+
+    let result = "";
+    let extraThrow = false;
+    const isBackYutMarked = sticks[0];
+
+    switch (flatCount) {
+      case 1:
+        result = isBackYutMarked ? "빽도" : "도";
+        break;
+      case 2:
+        result = "개";
+        break;
+      case 3:
+        result = "걸";
+        break;
+      case 4:
+        result = "윷";
+        extraThrow = true;
+        break;
+      case 0:
+        result = "모";
+        extraThrow = true;
+        break;
+    }
+
+    // 공중 회전 애니메이션 시작 (착지 시점에 맞춰 결과 공개)
+    renderYutSticks(sticks, true);
+    setTimeout(() => {
+      if (!isGameOver) playSound('throw');
+    }, 520);
+
+    setTimeout(() => {
+      isThrowing = false;
+      if (isGameOver) return;
+
+      availableMoves.push(result);
+      if (selectedMoveIndex === null) {
+        selectedMoveIndex = availableMoves.length - 1;
+      }
+
+      document.getElementById('resultToast').textContent = `${result}!`;
+
+      if (extraThrow) {
+        canThrow = true;
+        document.getElementById('statusMsg').textContent = `${result}! 한 번 더 던지세요.`;
+      } else {
+        canThrow = false;
+        document.getElementById('statusMsg').textContent = "이동할 말을 선택하세요.";
+      }
+
+      // 빽도만 남았는데 말들이 전부 대기 중이면 자동 턴 넘김
+      if (!canThrow && !hasAnyValidMove()) {
+        updateUI();
+        drawBoard();
+        showToast("대기 중인 말은 빽도로 출발할 수 없어 차례를 넘깁니다.");
+        setTimeout(() => {
+          if (!isGameOver) {
+            nextTurn();
+            updateUI();
+            drawBoard();
+          }
+        }, 1100);
+        return;
+      }
+
+      updateUI();
+      drawBoard();
+    }, 860);
+  }
+
+  function hasAnyValidMove() {
+    const myActive = pieces.filter(p => p.player === currentPlayer && !p.isFinished);
+    const onBoardCount = myActive.filter(p => p.node !== -1).length;
+    if (onBoardCount > 0) return true;
+    return availableMoves.some(m => m !== "빽도");
+  }
+
+  function renderYutSticks(sticks, animate = false) {
+    const container = document.getElementById('yutSticks');
+    container.innerHTML = "";
+
+    sticks.forEach((isFlat, idx) => {
+      const slot = document.createElement('div');
+      slot.className = animate ? 'yut-slot throwing' : 'yut-slot';
+
+      const peak = -(115 + Math.round(Math.random() * 35));
+      const tx = Math.round((Math.random() - 0.5) * 26);
+      const rot = Math.round((Math.random() > 0.5 ? 1 : -1) * (12 + Math.random() * 18));
+      const landRot = Math.round((Math.random() - 0.5) * 8);
+      const delay = (idx * 0.035).toFixed(3) + 's';
+      const dur = (0.76 + Math.random() * 0.1).toFixed(2) + 's';
+
+      slot.style.setProperty('--peak', `${peak}px`);
+      slot.style.setProperty('--tx', `${tx}px`);
+      slot.style.setProperty('--rot', `${rot}deg`);
+      slot.style.setProperty('--landRot', `${landRot}deg`);
+      slot.style.setProperty('--delay', delay);
+      slot.style.setProperty('--dur', dur);
+
+      const shadow = document.createElement('div');
+      shadow.className = 'yut-shadow';
+
+      const div = document.createElement('div');
+      const isBackStick = (idx === 0 && isFlat);
+      div.className = `yut-stick ${isFlat ? 'yut-flat' : 'yut-round'} ${isBackStick ? 'back-mark' : ''}`;
+      if (isFlat) {
+        if (idx === 0) {
+          div.innerHTML = '<span class="yut-mark">✕</span><span class="yut-mark" style="font-size:11px;">빽</span><span class="yut-mark">✕</span>';
+        } else {
+          div.innerHTML = '<span class="yut-mark">✕</span><span class="yut-mark">✕</span><span class="yut-mark">✕</span>';
+        }
+      } else {
+        div.innerHTML = '<span class="yut-mark">•</span><span class="yut-mark">•</span>';
+      }
+
+      slot.appendChild(shadow);
+      slot.appendChild(div);
+      container.appendChild(slot);
+    });
+  }
+
+  function moveValue(moveStr) {
+    switch (moveStr) {
+      case "빽도": return -1;
+      case "도": return 1;
+      case "개": return 2;
+      case "걸": return 3;
+      case "윷": return 4;
+      case "모": return 5;
+    }
+    return 0;
+  }
+
+  // 특정 말과 이동 칸수에 대한 목표 노드 및 완주 여부 계산
+  function simulateMove(startNode, steps) {
+    if (steps === -1) {
+      if (startNode === -1) return null;
+      return { node: getBackNode(startNode), finished: false };
+    }
+
+    // 이미 시작/도착점(0)을 밟고 있는 상태에서 전진하면 완주
+    if (startNode === 0) {
+      return { node: -2, finished: true };
+    }
+
+    let currentNode = startNode;
+    const isCornerBranch = (currentNode === 5 || currentNode === 10 || currentNode === 22);
+
+    for (let s = 0; s < steps; s++) {
+      if (s === 0 && isCornerBranch) {
+        currentNode = getNextNode(currentNode, true);
+      } else {
+        currentNode = getNextNode(currentNode, false);
+      }
+
+      if (currentNode === 0 && s < steps - 1) {
+        return { node: -2, finished: true };
+      }
+    }
+
+    return { node: currentNode, finished: false };
+  }
+
+  canvas.addEventListener('click', (e) => {
+    if (isGameOver || availableMoves.length === 0) return;
+    if (selectedMoveIndex === null) {
+      showToast("먼저 사용할 이동 기회를 선택하세요.");
+      return;
+    }
+
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = LOGICAL_W / rect.width;
+    const scaleY = LOGICAL_H / rect.height;
+    const x = (e.clientX - rect.left) * scaleX;
+    const y = (e.clientY - rect.top) * scaleY;
+
+    const moveStr = availableMoves[selectedMoveIndex];
+    let clickedPiece = null;
+    let minDist = 28;
+
+    pieces.forEach(p => {
+      if (p.player !== currentPlayer || p.isFinished) return;
+      const pos = p.node === -1 ? getWaitingPos(p.player, p.id % 4) : NODE_POSITIONS[p.node];
+      const dist = Math.hypot(pos[0] - x, pos[1] - y);
+      if (dist < minDist) {
+        minDist = dist;
+        clickedPiece = p;
+      }
+    });
+
+    if (clickedPiece) {
+      executeMove(clickedPiece, moveStr);
+    }
+  });
+
+  function executeMove(piece, moveStr) {
+    const steps = moveValue(moveStr);
+    const startNode = piece.node;
+
+    const sim = simulateMove(startNode, steps);
+    if (!sim) {
+      showToast("대기 중인 말은 빽도로 나갈 수 없습니다.");
+      return;
+    }
+
+    const group = startNode === -1
+      ? [piece]
+      : pieces.filter(p => p.player === currentPlayer && !p.isFinished && p.node === startNode);
+
+    if (sim.finished) {
+      group.forEach(p => {
+        p.isFinished = true;
+        p.node = -2;
+      });
+      playSound('catch');
+      showToast(group.length > 1 ? `말 ${group.length}개 동시 완주!` : "말 1개 완주!");
+    } else {
+      group.forEach(p => {
+        p.node = sim.node;
+      });
+    }
+
+    let caughtOther = false;
+    if (!sim.finished && sim.node >= 0) {
+      pieces.forEach(other => {
+        if (other.player !== currentPlayer && !other.isFinished && other.node === sim.node) {
+          other.node = -1;
+          caughtOther = true;
+        }
+      });
+    }
+
+    availableMoves.splice(selectedMoveIndex, 1);
+    selectedMoveIndex = availableMoves.length > 0 ? 0 : null;
+
+    if (caughtOther) {
+      playSound('catch');
+      canThrow = true;
+      showToast("상대 말을 잡았습니다! 한 번 더 던지세요.");
+      document.getElementById('statusMsg').textContent = "잡았다! 윷을 한 번 더 던지세요.";
+    } else if (!sim.finished) {
+      playSound('move');
+    }
+
+    if (checkWin(currentPlayer)) {
+      isGameOver = true;
+      playSound('win');
+      updateUI();
+      drawBoard();
+      document.getElementById('winTitle').textContent = `${PLAYER_CONFIGS[currentPlayer].name} 승리!`;
+      document.getElementById('winDesc').textContent = "4개의 말이 모두 무사히 윷판을 완주했습니다.";
+      document.getElementById('winModal').classList.add('open');
+      return;
+    }
+
+    if (availableMoves.length === 0) {
+      if (!canThrow) {
+        nextTurn();
+      } else if (!caughtOther) {
+        document.getElementById('statusMsg').textContent = "남은 던지기 기회를 사용하세요.";
+      }
+    } else if (!canThrow && !hasAnyValidMove()) {
+      updateUI();
+      drawBoard();
+      showToast("대기 중인 말은 빽도로 출발할 수 없어 차례를 넘깁니다.");
+      setTimeout(() => {
+        if (!isGameOver) {
+          nextTurn();
+          updateUI();
+          drawBoard();
+        }
+      }, 1100);
+      return;
+    }
+
+    updateUI();
+    drawBoard();
+  }
+
+  function nextTurn() {
+    currentPlayer = (currentPlayer + 1) % numPlayers;
+    canThrow = true;
+    availableMoves = [];
+    selectedMoveIndex = null;
+    document.getElementById('statusMsg').textContent = "윷을 던져주세요.";
+    document.getElementById('resultToast').textContent = "준비";
+  }
+
+  function checkWin(playerIdx) {
+    return pieces.filter(p => p.player === playerIdx && p.isFinished).length === 4;
+  }
+
+  // 하단 대기석 위치 (4명까지 깔끔하게 구획)
+  function getWaitingPos(playerIdx, pieceIdx) {
+    const slotW = (LOGICAL_W - 40) / numPlayers;
+    const centerX = 20 + slotW * playerIdx + slotW / 2;
+    const baseY = 569;
+    const spacingX = 30;
+    const spacingY = 27;
+    const col = pieceIdx % 2;
+    const row = Math.floor(pieceIdx / 2);
+    return [
+      centerX + (col === 0 ? -spacingX / 2 : spacingX / 2),
+      baseY + (row === 0 ? -spacingY / 2 : spacingY / 2)
+    ];
+  }
+
+  function updateUI() {
+    const cfg = PLAYER_CONFIGS[currentPlayer];
+    document.getElementById('turnName').textContent = `${cfg.name} 차례`;
+    document.getElementById('turnName').style.color = cfg.light;
+    const dot = document.getElementById('turnDot');
+    dot.style.backgroundColor = cfg.color;
+    dot.style.color = cfg.color;
+
+    document.getElementById('btnThrow').disabled = !canThrow || isThrowing || isGameOver;
+
+    const movesContainer = document.getElementById('movesList');
+    movesContainer.innerHTML = "";
+    if (availableMoves.length === 0) {
+      movesContainer.innerHTML = '<span class="moves-empty">던진 윷 결과가 여기에 표시됩니다.</span>';
+      document.getElementById('moveHint').textContent = "";
+    } else {
+      document.getElementById('moveHint').textContent = "선택 후 말 클릭";
+      availableMoves.forEach((move, idx) => {
+        const chip = document.createElement('button');
+        chip.type = 'button';
+        chip.className = `move-chip ${selectedMoveIndex === idx ? 'selected' : ''} ${move === '빽도' ? 'is-back' : ''}`;
+        const stepNum = moveValue(move);
+        chip.textContent = stepNum > 0 ? `${move} (+${stepNum})` : `${move} (-1)`;
+        chip.addEventListener('click', () => {
+          selectedMoveIndex = idx;
+          updateUI();
+          drawBoard();
+        });
+        movesContainer.appendChild(chip);
+      });
+    }
+
+    const playerListContainer = document.getElementById('playerList');
+    playerListContainer.innerHTML = "";
+    for (let p = 0; p < numPlayers; p++) {
+      const pCfg = PLAYER_CONFIGS[p];
+      const finishedCount = pieces.filter(item => item.player === p && item.isFinished).length;
+      const itemDiv = document.createElement('div');
+      itemDiv.className = `player-item ${p === currentPlayer ? 'active' : ''}`;
+
+      let pipsHtml = '';
+      for (let i = 0; i < 4; i++) {
+        pipsHtml += `<span class="pip ${i < finishedCount ? 'done' : ''}"></span>`;
+      }
+
+      itemDiv.innerHTML = `
+        <div class="player-info">
+          <span class="player-color" style="background:${pCfg.color}"></span>
+          <span>${pCfg.name}</span>
+        </div>
+        <div class="player-pips">
+          ${pipsHtml}
+          <span class="pip-label">${finishedCount}/4</span>
+        </div>
+      `;
+      playerListContainer.appendChild(itemDiv);
+    }
+  }
+
+  function drawBoard() {
+    ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+    // 한지 배경
+    const bgGrad = ctx.createRadialGradient(LOGICAL_W / 2, 270, 30, LOGICAL_W / 2, 270, 360);
+    bgGrad.addColorStop(0, '#fcf6e8');
+    bgGrad.addColorStop(1, '#ecdcc0');
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+    // 윷판 영역 테두리
+    ctx.strokeStyle = 'rgba(138, 92, 46, 0.25)';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(14, 14, LOGICAL_W - 28, 492);
+
+    // 연결선
+    ctx.strokeStyle = '#7c532c';
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    ctx.strokeRect(56, 56, 428, 428);
+
+    ctx.beginPath();
+    ctx.moveTo(56, 56);
+    ctx.lineTo(484, 484);
+    ctx.moveTo(484, 56);
+    ctx.lineTo(56, 484);
+    ctx.stroke();
+
+    // 출발 방향 화살표 (0 -> 1)
+    const p0 = NODE_POSITIONS[0];
+    const p1 = NODE_POSITIONS[1];
+    ctx.fillStyle = '#b45309';
+    ctx.beginPath();
+    const arrowX = (p0[0] + p1[0]) / 2 + 4;
+    const arrowY = p0[1];
+    ctx.moveTo(arrowX + 6, arrowY);
+    ctx.lineTo(arrowX - 5, arrowY - 5);
+    ctx.lineTo(arrowX - 5, arrowY + 5);
+    ctx.closePath();
+    ctx.fill();
+
+    // 노드 그리기
+    const bigNodes = new Set([0, 5, 10, 15, 22]);
+    Object.keys(NODE_POSITIONS).forEach(key => {
+      const k = parseInt(key, 10);
+      const pos = NODE_POSITIONS[k];
+      const isBig = bigNodes.has(k);
+      const r = isBig ? 17 : 10;
+
+      ctx.beginPath();
+      ctx.arc(pos[0], pos[1], r, 0, Math.PI * 2);
+      ctx.fillStyle = k === 0 ? '#fef3c7' : (isBig ? '#f5d061' : '#f7e5b7');
+      ctx.fill();
+      ctx.strokeStyle = k === 0 ? '#b91c1c' : '#6b4220';
+      ctx.lineWidth = isBig ? 3 : 2;
+      ctx.stroke();
+
+      if (isBig) {
+        ctx.beginPath();
+        ctx.arc(pos[0], pos[1], r - 5, 0, Math.PI * 2);
+        ctx.strokeStyle = k === 0 ? 'rgba(185, 28, 28, 0.45)' : 'rgba(107, 66, 32, 0.35)';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+    });
+
+    // 주요 지점 라벨
+    ctx.fillStyle = '#991b1b';
+    ctx.font = 'bold 11.5px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('출발·도착', p0[0], p0[1] + 29);
+
+    ctx.fillStyle = '#78350f';
+    ctx.font = 'bold 11px sans-serif';
+    ctx.fillText('도(1)', NODE_POSITIONS[1][0], NODE_POSITIONS[1][1] + 24);
+    ctx.fillText('방', NODE_POSITIONS[22][0], NODE_POSITIONS[22][1] + 4);
+
+    // 하단 대기석 영역 배경
+    ctx.fillStyle = '#e5d1ae';
+    ctx.fillRect(0, 514, LOGICAL_W, LOGICAL_H - 514);
+    ctx.strokeStyle = 'rgba(107, 66, 32, 0.3)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(0, 514);
+    ctx.lineTo(LOGICAL_W, 514);
+    ctx.stroke();
+
+    const slotW = (LOGICAL_W - 40) / numPlayers;
+    for (let p = 0; p < numPlayers; p++) {
+      const pCfg = PLAYER_CONFIGS[p];
+      const sx = 20 + slotW * p;
+      const isTurn = p === currentPlayer;
+
+      ctx.fillStyle = isTurn ? 'rgba(255, 251, 235, 0.85)' : 'rgba(255, 255, 255, 0.35)';
+      ctx.strokeStyle = isTurn ? pCfg.color : 'rgba(107, 66, 32, 0.2)';
+      ctx.lineWidth = isTurn ? 2 : 1;
+      roundRect(ctx, sx + 4, 520, slotW - 8, 84, 10);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = pCfg.dark;
+      ctx.font = 'bold 11.5px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(pCfg.name, sx + slotW / 2, 536);
+    }
+
+    // 선택된 이동 기회로 움직일 수 있는 말 여부 확인
+    const activeMove = selectedMoveIndex !== null ? availableMoves[selectedMoveIndex] : null;
+    const activeSteps = activeMove ? moveValue(activeMove) : 0;
+
+    // 말 그리기
+    const nodeGroups = {};
+    pieces.forEach(p => {
+      if (p.isFinished) return;
+      const key = p.node === -1 ? `wait_${p.player}_${p.id % 4}` : `node_${p.node}`;
+      if (!nodeGroups[key]) nodeGroups[key] = [];
+      nodeGroups[key].push(p);
+    });
+
+    Object.keys(nodeGroups).forEach(key => {
+      const group = nodeGroups[key];
+      const rep = group[0];
+      const pos = rep.node === -1
+        ? getWaitingPos(rep.player, rep.id % 4)
+        : NODE_POSITIONS[rep.node];
+
+      const canMoveThis = !isGameOver &&
+        rep.player === currentPlayer &&
+        activeMove !== null &&
+        !(activeSteps === -1 && rep.node === -1);
+
+      // 선택 가능 말 하이라이트 링
+      if (canMoveThis) {
+        ctx.beginPath();
+        ctx.arc(pos[0], pos[1], 17, 0, Math.PI * 2);
+        ctx.strokeStyle = '#f59e0b';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([4, 3]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // 말 본체 (입체감)
+      const pCfg = PLAYER_CONFIGS[rep.player];
+      ctx.beginPath();
+      ctx.arc(pos[0], pos[1] + 2, 12.5, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.25)';
+      ctx.fill();
+
+      const grad = ctx.createRadialGradient(pos[0] - 4, pos[1] - 4, 2, pos[0], pos[1], 13);
+      grad.addColorStop(0, pCfg.light);
+      grad.addColorStop(0.6, pCfg.color);
+      grad.addColorStop(1, pCfg.dark);
+
+      ctx.beginPath();
+      ctx.arc(pos[0], pos[1], 12.5, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // 업힌 말 숫자 표시
+      if (group.length > 1) {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 11px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`${group.length}`, pos[0], pos[1] + 0.5);
+        ctx.textBaseline = 'alphabetic';
+      }
+    });
+  }
+
+  function roundRect(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+
+  // 이벤트 바인딩
+  document.getElementById('btnThrow').addEventListener('click', throwYut);
+  document.getElementById('btnReset').addEventListener('click', initGame);
+  document.getElementById('btnPlayAgain').addEventListener('click', initGame);
+  document.getElementById('playerCount').addEventListener('change', initGame);
+  document.getElementById('btnSound').addEventListener('click', () => {
+    soundEnabled = !soundEnabled;
+    document.getElementById('btnSound').textContent = soundEnabled ? '🔊 소리 켜짐' : '🔇 소리 꺼짐';
+  });
+
+  window.addEventListener('resize', resizeCanvas);
+  window.onload = () => {
+    initGame();
+    resizeCanvas();
+  };
+</script>
+
+  <!-- 홈 화면 설치용 서비스 워커 (오프라인 동작) -->
+  <script>
+    if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () { /* 설치 환경이 아니면 무시 */ });
+      });
+    }
+  </script>
+
+</body>
+</html>
